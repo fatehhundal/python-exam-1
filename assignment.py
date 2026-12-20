@@ -13,7 +13,11 @@ while attempts <= total_attempts:
     guess = int(input(f"\nThis is guess number {attempts}. What number do you think it is? "))
 
     if guess == secret:
-        print("\nYou are correct! Well done.")
+        if attempts == 1:
+            print(f"\nYou are correct! You guessed the number in {attempts} attempt.")
+        else:
+            print(f"\nYou are correct! You guessed the number in {attempts} attempts.")
+        print("Well done.")
         break
     elif guess in range(secret - 5, secret + 5):
         print("\nYour answer is incorrect, though it is hot.")
